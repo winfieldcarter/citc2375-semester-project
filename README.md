@@ -20,6 +20,9 @@ Created data.js and linked it to index.html
 Created 6 new objects that contain id, name, type, description, color, and mana cost(mana);
 Created functions to perform differen tasks including: searching an array of objects and returning the deck name of a user defined ID, filters an array of objects into a new array of objects with type of "EDH", and a function to return avg mana cost of all objects in the array.
 
+## Project Progress Week 10: 
+Updated site to utilize gridbox instead of flexbox for page layout and deck collection. Items are already being displayed in a grid-like pattern and the structure of gridbox makes since for this. The use of gridbox for the page allows for an easier incorporation of a sidebar which will be updated with feature in a future progress update.
+
 ## Project Description:
 This site is designed to store multiple decks and store information including: deck name, color(s), format, and decklist. I will be able to select each deck from the home screen and edit each deck individually
 
