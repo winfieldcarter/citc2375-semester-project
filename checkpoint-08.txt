@@ -1,0 +1,6 @@
+Name: YOUR NAME
+Project title: 
+GitHub repository: https://github.com/YOUR-USERNAME/YOUR-REPOSITORY
+Live frontend: https://YOUR-SITE.onrender.com
+Commit: SHORT-COMMIT-ID
+Checkpoint notes: one or two sentences describing what you changed

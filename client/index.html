@@ -15,55 +15,29 @@
         <a class = "links" href = "index.html">Index</a>
         <a class = "links" href = "about.html">About</a>
         <a class = "links" href = "add.html">Add</a>
+        <label class="deck-filter" for="deck-filter">Filter Decks:</label>
+
+      <select id="deck-filter">
+        <option value="all">All Decks</option>
+        <option value="EDH">EDH</option>
+        <option value="Standard">Standard</option>
+        <option value="Modern">Modern</option>
+        <option value="favorites">Favorites</option>
+      </select>
       </div>
+      
     </header>
 
-    <div class="sidebar">
-      <ul>
-        <li>Sidebar</li>
-      </ul>
-    </div>
-      <section class="container">
+      <div class="sidebar">
+        <ul>
+          <li>Sidebar</li>
+        </ul>
+      </div>
 
-        <article class="deck deck1">
-          <h2 class="deckTitle">Planar Threats</h2>
-          <img src="images/atraxa.png" alt="atraxa">
-          <div class="textbox">
-            <p>Atraxa, Grand Unifier</p>
-            <p>Built around the idea of "bigger is better". 
-              Ramp til you can;t anymore and win with the biggest threats 
-              magic has ever seen!</p>
-          </div>
-        </article>
+    <section class="container">
 
-        <article class="deck deck2">
-          <h2 class="deckTitle">Mill to Win</h2>
-          <img src="images/mothman.jpeg" alt="mothman">
-          <div class="textbox">
-            <p>Mothman</p>
-            <p>Ramp fast and mill faster. Make mothman and friends a threat to be feared!</p>
-          </div>
-        </article>
-
-        <article class="deck deck3">
-          <h2 class="deckTitle">Phelddafun</h2>
-          <img src="images/phelddagrif.jpeg" alt="phelddagrif">
-          <div class="textbox">
-            <p>Phelddagrif</p>
-            <p>Make friends and give gifts! You are not the threat, or at least make them believe that.</p>
-          </div>
-        </article>
-
-        <article class="deck deck4">
-          <h2 class="deckTitle">Lord of Pain</h2>
-          <img src="images/valgavoth.jpeg" alt="valgavoth">
-          <div class="textbox">
-            <p>Valgavoth, Harrower of Souls</p>
-            <p>Death by 1000 cuts. Nobody notices 1 or 2 damage until they only have that much life left.</p>
-          </div>
-        </article>
-
-      </section>
+      <div id="deck-list"></div>
+    </section>
 
       <footer>
     <h2>

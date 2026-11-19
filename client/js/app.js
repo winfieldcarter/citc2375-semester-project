@@ -1,69 +1,123 @@
-const projTitle = "MTG Deck Lists"
-let isEDH = true;
-let numDecks = 4;
-let deckList = []
-let sum=0;
-const deck1 = ["atraxa", 7]
-const deck2 = ["mothman", 4]
-const deck3 = ["phelddagrif", 4]
-const deck4 = ["valgavoth", 4]
 
-deckList = [deck1, deck2, deck3, deck4]
-for(const deck of deckList){
-    for(let i=0; i < deck.length; i++){
-        if (i% 2 == 0){
-            console.log("Deck Commander: " + deck[i])
-        }
-        else{
-            console.log("Mana Cost: " + deck[i])
-        }
-        if(i===1){
-            sum += deck[i]
-        }
-    }
+const deckList = document.querySelector("#deck-list");
+const deckFilter = document.querySelector("#deck-filter");
+
+let favoriteDecks = JSON.parse(                                                 // Retrieve favorite IDs from localStorage
+  localStorage.getItem("favoriteDecks") || "[]"
+);
+
+function renderItems(itemsToRender) {                                           // Create and display decks
+  deckList.innerHTML = "";                                                      // Clear existing cards
+
+  itemsToRender.forEach(deck => {
+
+    const article = document.createElement("article");
+    article.classList.add("deck");
     
+    const title = document.createElement("h2");
+    title.classList.add("deckTitle");
+    title.textContent = deck.name;
+
+    const image = document.createElement("img");
+
+    if (deck.image) {
+      image.src = deck.image;
+      image.alt = deck.name;
+    }
+
+    const textbox = document.createElement("div");
+    textbox.classList.add("textbox");
+
+    const description = document.createElement("p");
+    description.textContent = deck.description;
+
+    const deckInfo = document.createElement("p");                               // Create deck information
+    deckInfo.textContent = `Format: ${deck.type} | Colors: ${deck.color} | Mana: ${deck.mana}`;
+
+    const favoriteButton = document.createElement("button");                    // Create favorite button
+
+    function updateFavoriteButton() {                                           // Update favorite indicator
+      const isFavorite = favoriteDecks.includes(deck.id);
+
+      favoriteButton.textContent = isFavorite
+        ? "★ Favorited"
+        : "☆ Add to Favorites";
+
+      favoriteButton.setAttribute(
+        "aria-pressed",
+        String(isFavorite)
+      );
+    }
+
+    updateFavoriteButton();
+
+
+    favoriteButton.addEventListener("click", () => {
+
+      if (favoriteDecks.includes(deck.id)) {
+        favoriteDecks = favoriteDecks.filter(
+          id => id !== deck.id
+        );
+      } else {
+        favoriteDecks.push(deck.id);
+      }
+
+      localStorage.setItem(                                                     // Save favorites to localStorage
+        "favoriteDecks",
+        JSON.stringify(favoriteDecks)
+      );
+
+      updateFavoriteButton();
+    });
+
+    
+    textbox.appendChild(description);                                           // Add elements to textbox
+    textbox.appendChild(deckInfo);
+
+    article.appendChild(title);                                                 // Add elements to article
+
+    if (deck.image) {
+      article.appendChild(image);
+    }
+
+    article.appendChild(textbox);
+    article.appendChild(favoriteButton);
+
+    deckList.appendChild(article);                                              // Add article to deck list
+  });
 }
 
+function filterDecks() {                                                        // Filter decks
 
-/*Define an array named items containing at least 6 objects.*/
-const atraxa = new Deck(1, "Planar Threats", "EDH", "First Deck", "GWUB", 7);
+  const selectedFilter = deckFilter.value;
 
-const mothman = new Deck(2, "Mill to Win", "EDH", "Mill out your opponents", "BGU", 4);
+  let filteredItems;
 
-const phelddagrif = new Deck(3, "Phelddafun", "EDH", "Give gifts that really aren't gifts", "WUG", 4);
+  if (selectedFilter === "favorites") {
 
-const valgavoth = new Deck(4, "Lord of Pain", "EDH", "Damage doesn't hurt untless you only have 1 life", "BR", 4);
+    filteredItems = decks.filter(deck =>
+      favoriteDecks.includes(deck.id)
+    );
 
-const pako = new Deck(5, "Good Boy", "Standard", "He plays fetch. Need I say more?", "GUR", 5);
+  } else if (selectedFilter === "EDH" ||
+             selectedFilter === "Standard" ||
+             selectedFilter === "Modern") {
 
-const gwenom = new Deck(6, "Lets Go Gambling", "Modern", "You never know what will be on the top of your library but lets hope you can pay for it.", "B", 5);
+    filteredItems = decks.filter(deck =>
+      deck.type === selectedFilter
+    );
 
-const decks = [atraxa, mothman, phelddagrif, valgavoth, pako, gwenom];
+  } else {
+    filteredItems = decks;
+  }
 
-console.log("");//Makes console easier to differentiate app.js from data.js
-for(deck of decks){
-    console.log(deck.name)
+  renderItems(filteredItems);
 }
 
-/* Update app.js so its console output calls at least two of your new functions. */
+renderItems(decks);
+deckFilter.addEventListener("change", filterDecks);
 
-/*Calls function to return deck name for given id value*/
-console.log("The deck at ID " + 2 + " is " + itemIdCheck(2, decks));
 
-/*Calls function that filters and returns all edh decks and stores into a new array*/
-const edhDecks = decks.filter(edhDeckCheck);
-
-for(deck of edhDecks){
-    console.log(deck)
-}
-
-/*Displays the average mana cost of all decks*/
-console.log("The average mana cost of all decks is: " + avgManaCost(decks).toFixed(2));
-
-const jsonString = JSON.stringify(decks);
-
-const returnedDeckArray = JSON.parse(jsonString);
-console.log(returnedDeckArray[0]);
 
 
 

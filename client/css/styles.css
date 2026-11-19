@@ -17,15 +17,15 @@ h1, h2 {
     
 }
 #page {
-  display: grid;
-  width: 100%;
-  height: 250px;
-  grid-template-areas:
-    "head head head"
-    "side section section"
-    "side footer footer";
-  grid-template-rows: 0.25fr 1fr 1fr;
-  grid-template-columns: minmax(200px, 0.25fr) repeat(2, 1fr);
+    display: grid;
+    width: 100%;
+    min-height: 100vh;
+    grid-template-areas:
+        "head head head"
+        "side section section"
+        "side footer footer";
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: minmax(150px, 0.25fr) repeat(2, 1fr);
 }
 
 .sidebar{
@@ -45,8 +45,12 @@ header{
     margin: 0px 0px 20px 0px;
 }
 
-section{
+
+section.container {
     grid-area: section;
+    background-color: #10181E;
+    padding: 15px;
+    min-width: 0;
 }
 
 footer{
@@ -77,31 +81,25 @@ body {
   background-color: var(--color-background);
   font-family: sans-serif; 
   min-height: 100vh;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
 }
 
-.container{
-    background-color: #10181E;
+
+
+#deck-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    align-items: left;
-    gap: 4px;
-    border-radius: 10px;
-    
-    
+    grid-template-columns: repeat(auto-fill, 250px);
+    gap: 20px;
+    width: 100%;
+    justify-content: start;
 }
 
-.deck{
-    width: 20%;
+.deck {
+    width: 250px;
+    box-sizing: border-box;
     border: 1px solid black;
     border-radius: 10px;
-    border-radius: 10px;
-    min-width: 200px;
-    max-width: 300px;
-    margin: 0px 5px 40px;
-
+    margin: 0;
+    overflow: hidden;
 }
 .deck:hover {
   transform: translateY(-1px) scale(1.05);
