@@ -1,0 +1,143 @@
+
+:root{
+    --color-background: #10181E;
+    --color-header: #252C3A;
+    --color-text: #ffffff;
+    --color-block: #AEE5D8;
+}
+p, label, fieldset{
+    color: var(--color-text);
+}
+
+h1, h2 {
+    text-align: center;
+    color: #BCF4F5;
+    
+}
+#page {
+    display: grid;
+    width: 100%;
+    min-height: 100vh;
+    grid-template-areas:
+        "head head head"
+        "side section section"
+        "side footer footer";
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: minmax(150px, 0.25fr) repeat(2, 1fr);
+}
+
+.sidebar{
+    grid-area: side;
+    background-color: white;
+}
+.nav{
+    
+    background-color: var(--color-header);
+    grid-area: nav;
+}
+
+
+header{
+    grid-area: head;
+    background-color: var(--color-header);
+    margin: 0px 0px 20px 0px;
+}
+
+
+section.container {
+    grid-area: section;
+    background-color: #10181E;
+    padding: 15px;
+    min-width: 0;
+}
+
+footer{
+    grid-area: footer;
+    background-color: var(--color-header);
+    margin: auto 0px 0px 0px;
+    padding:5px;
+}
+
+a{
+    padding: 2px;
+}
+
+.links{
+    background-color: grey;
+    max-width: 100px;
+    border-radius: 10px;
+    padding: 0px 5px;
+    margin: 5px;
+    text-align:center;
+}
+
+.links:hover{
+    background-color: white;
+}
+
+body {
+  background-color: var(--color-background);
+  font-family: sans-serif; 
+  min-height: 100vh;
+}
+
+#deck-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 250px);
+    gap: 20px;
+    width: 100%;
+    justify-content: start;
+}
+
+.deck {
+    width: 250px;
+    box-sizing: border-box;
+    border: 1px solid black;
+    border-radius: 10px;
+    margin: 0;
+    overflow: hidden;
+}
+.deck:hover {
+  transform: translateY(-1px) scale(1.05);
+}
+
+
+.deckTitle{
+    background-color: var(--color-header);
+    border-radius: 10px;
+}
+
+img{
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.textbox{
+    
+    width: 100%;
+    height: auto;
+    max-height: 200px;
+    background-color: #252C3A;
+    padding: 5px 0px;
+    
+    
+}
+
+table, th, td{
+    color: var(--color-text);
+    border: solid;
+    border-color: var(--color-block);
+    border-collapse: collapse;
+    padding: 10px;
+}
+
+.textBox{
+    background-color: var(--color-block);
+    color: #000000; 
+    padding: 5px;
+    border-radius: 10px;
+}
+
+
+
