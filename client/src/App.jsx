@@ -1,6 +1,6 @@
 
 import { useState, useEffect } from "react";
-import { items as initialItems } from "./data.js";
+import { loadItems } from "./api";
 import Header from "./components/Header.jsx";
 import "./App.css";
 
@@ -12,7 +12,9 @@ import AddItem from "./views/AddItem.jsx";
 function App() {
 
   // Store the entire deck collection
-  const [items, setItems] = useState(initialItems);
+  const [items, setItems] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   // Store favorite item IDs
   const [favoriteIds, setFavoriteIds] = useState(() => {
@@ -35,6 +37,27 @@ function App() {
       JSON.stringify(favoriteIds)
     );
   }, [favoriteIds]);
+
+
+useEffect(() => {
+  async function fetchItems() {
+    try {
+      const loadedItems = await loadItems();
+      setItems(loadedItems);
+    } catch (error) {
+      setError(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong loading decks."
+      );
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  fetchItems();
+}, []);
+
 
   // Toggle favorites
   function toggleFavorite(id) {
@@ -71,10 +94,16 @@ function App() {
     return item.type === selectedFilter;
   });
 
-  return (
-    <div id="page">
-      <Header />
+  
+return (
+  <div id="page">
+    <Header />
 
+    {loading && <p>Loading deck collection...</p>}
+
+    {error && <p className="error">{error}</p>}
+
+    {!loading && !error && (
       <Routes>
         <Route
           path="/"
@@ -96,8 +125,10 @@ function App() {
           element={<AddItem onAddItem={addItem} />}
         />
       </Routes>
-    </div>
-  );
+    )}
+  </div>
+);
+
 }
 
 export default App;
