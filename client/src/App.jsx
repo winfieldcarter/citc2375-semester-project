@@ -1,11 +1,18 @@
 
 import { useState, useEffect } from "react";
-import { items } from "./data.js";
+import { items as initialItems } from "./data.js";
 import Header from "./components/Header.jsx";
-import ItemList from "./components/ItemList.jsx";
 import "./App.css";
 
+import { Routes, Route } from "react-router";
+import Home from "./views/Home.jsx";
+import About from "./views/About.jsx";
+import AddItem from "./views/AddItem.jsx";
+
 function App() {
+
+  // Store the entire deck collection
+  const [items, setItems] = useState(initialItems);
 
   // Store favorite item IDs
   const [favoriteIds, setFavoriteIds] = useState(() => {
@@ -42,7 +49,15 @@ function App() {
     });
   }
 
-  // Filter items
+  // Add a new deck to the collection
+  function addItem(newItem) {
+    setItems(previousItems => [
+      ...previousItems,
+      newItem
+    ]);
+  }
+
+  // Derive displayed items from collection and filter
   const filteredItems = items.filter(item => {
 
     if (selectedFilter === "favorites") {
@@ -57,34 +72,33 @@ function App() {
   });
 
   return (
-  <div id="page">
-    <Header />
+    <div id="page">
+      <Header />
 
-    <section className="container">
-      <label htmlFor="deck-filter">Filter Decks: </label>
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <Home
+              items={filteredItems}
+              favoriteIds={favoriteIds}
+              onToggleFavorite={toggleFavorite}
+              selectedFilter={selectedFilter}
+              setSelectedFilter={setSelectedFilter}
+            />
+          }
+        />
 
-      <select
-        id="deck-filter"
-        value={selectedFilter}
-        onChange={(event) =>
-          setSelectedFilter(event.target.value)
-        }
-      >
-        <option value="all">All Decks</option>
-        <option value="EDH">EDH</option>
-        <option value="Standard">Standard</option>
-        <option value="Modern">Modern</option>
-        <option value="favorites">Favorites</option>
-      </select>
+        <Route path="/about" element={<About />} />
 
-      <ItemList
-        items={filteredItems}
-        favoriteIds={favoriteIds}
-        onToggleFavorite={toggleFavorite}
-      />
-    </section>
-  </div>
-);
+        <Route
+          path="/add"
+          element={<AddItem onAddItem={addItem} />}
+        />
+      </Routes>
+    </div>
+  );
 }
 
 export default App;
+

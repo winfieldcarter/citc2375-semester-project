@@ -1,13 +1,18 @@
-export default function Header() {
-    return (
-        <header>
-            <h1>EDH Deck Organizer</h1>
 
-            <nav aria-label="Main navigation">
-                <a href="/">Home</a>
-                <a href="/about.html">About</a>
-                <a href="/add.html">Add</a>
-            </nav>
-        </header>
-    );
+import { Link } from "react-router";
+
+function Header() {
+  return (
+    <header>
+      <h1>My Deck Collection</h1>
+
+      <nav aria-label="Main navigation">
+        <Link to="/">Home</Link>
+        <Link to="/about">About</Link>
+        <Link to="/add">Add Item</Link>
+      </nav>
+    </header>
+  );
 }
+
+export default Header;
