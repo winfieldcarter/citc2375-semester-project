@@ -1,0 +1,65 @@
+
+### GET all decks
+GET http://localhost:3000/api/items
+
+
+### GET one deck
+GET http://localhost:3000/api/items/1
+
+
+### POST create a new deck
+POST http://localhost:3000/api/items
+Content-Type: application/json
+
+{
+  "name": "Dragon Army",
+  "type": "EDH",
+  "description": "A deck full of powerful dragons",
+  "color": "R",
+  "mana": 6,
+  "image": ""
+}
+
+
+### GET the newly created deck
+GET http://localhost:3000/api/items/7
+
+
+### PUT update an existing deck
+PUT http://localhost:3000/api/items/7
+Content-Type: application/json
+
+{
+  "name": "Dragons",
+  "type": "EDH",
+  "description": "Dragon deck with strong creatures",
+  "color": "RG",
+  "mana": 7,
+  "image": ""
+}
+
+
+### DELETE a deck
+DELETE http://localhost:3000/api/items/7
+
+
+### GET nonexistent deck (expect 404)
+GET http://localhost:3000/api/items/999
+
+
+### PUT nonexistent deck (expect 404)
+PUT http://localhost:3000/api/items/999
+Content-Type: application/json
+
+{
+  "name": "Missing Deck",
+  "type": "EDH",
+  "description": "This deck does not exist",
+  "color": "B",
+  "mana": 4,
+  "image": ""
+}
+
+
+### DELETE nonexistent deck (expect 404)
+DELETE http://localhost:3000/api/items/999
