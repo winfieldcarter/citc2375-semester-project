@@ -30,11 +30,7 @@ h1, h2 {
     grid-area: side;
     background-color: white;
 }
-.nav{
-    
-    background-color: var(--color-header);
-    grid-area: nav;
-}
+
 
 
 header{
@@ -62,18 +58,51 @@ a{
     padding: 2px;
 }
 
-.links{
-    background-color: grey;
-    max-width: 100px;
-    border-radius: 10px;
-    padding: 0px 5px;
-    margin: 5px;
-    text-align:center;
+.main-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px 18px;
 }
 
-.links:hover{
-    background-color: white;
+.main-nav a {
+    color: #BCF4F5;
+    background-color: #10181E;
+    text-decoration: none;
+    padding: 10px 24px;
+    border: 1px solid #435466;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.2s ease;
 }
+
+.main-nav a:hover {
+    background-color: #344354;
+    border-color: #AEE5D8;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.main-nav a.active {
+    background-color: #AEE5D8;
+    color: #10181E;
+    border-color: #AEE5D8;
+}
+
+@media (max-width: 500px) {
+    .main-nav {
+        gap: 6px;
+        flex-wrap: wrap;
+    }
+
+    .main-nav a {
+        padding: 9px 15px;
+        font-size: 14px;
+    }
+}
+
 
 body {
   background-color: var(--color-background);

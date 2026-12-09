@@ -21,26 +21,38 @@ function AddItem({ onAddItem }) {
   }
 
   // Handle form submission
-  function handleSubmit(event) {
+  
+async function handleSubmit(event) {
   event.preventDefault();
 
   const newDeck = {
-    id: Date.now(),
     name: deckName,
     type: format,
-    colors: colors,
-    description: deckDescription
+    description: deckDescription,
+    color: colors.join(""),
+    mana: 0,
+    image: ""
   };
 
-  onAddItem(newDeck);
+  try {
+    await onAddItem(newDeck);
 
-  alert("Deck added successfully!");
+    alert("Deck added successfully!");
 
-  setDeckName("");
-  setFormat("");
-  setColors([]);
-  setDeckDescription("");
+    setDeckName("");
+    setFormat("");
+    setColors([]);
+    setDeckDescription("");
+
+  } catch (error) {
+    alert(
+      error instanceof Error
+        ? error.message
+        : "Unable to add deck."
+    );
+  }
 }
+
 
   return (
     <section className="container">

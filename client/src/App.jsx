@@ -1,6 +1,6 @@
 
 import { useState, useEffect } from "react";
-import { loadItems } from "./api";
+import { loadItems, createItem } from "./api";
 import Header from "./components/Header.jsx";
 import "./App.css";
 
@@ -72,13 +72,17 @@ useEffect(() => {
     });
   }
 
-  // Add a new deck to the collection
-  function addItem(newItem) {
+  // Add a new deck 
+  async function addItem(newItem) {
+    const createdItem = await createItem(newItem);
+
     setItems(previousItems => [
-      ...previousItems,
-      newItem
-    ]);
-  }
+    ...previousItems,
+    createdItem
+  ]);
+
+  return createdItem;
+}
 
   // Derive displayed items from collection and filter
   const filteredItems = items.filter(item => {

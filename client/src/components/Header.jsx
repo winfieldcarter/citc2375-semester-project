@@ -1,15 +1,15 @@
 
-import { Link } from "react-router";
+import { NavLink } from "react-router";
 
 function Header() {
   return (
     <header>
       <h1>My Deck Collection</h1>
 
-      <nav aria-label="Main navigation">
-        <Link to="/">Home</Link>
-        <Link to="/about">About</Link>
-        <Link to="/add">Add Item</Link>
+      <nav className="main-nav" aria-label="Main navigation">
+        <NavLink to="/" end>Home</NavLink>
+        <NavLink to="/about">About</NavLink>
+        <NavLink to="/add">Add Item</NavLink>
       </nav>
     </header>
   );
