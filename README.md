@@ -33,3 +33,39 @@ Future plans are to be able to input information to add new decks, including dec
 
 ## Live Site:
 https://citc2375-semester-project-7y6c.onrender.com
+
+Project Description: It is a collection of magic the gathering decks that I own. It allows me to sort through, add, delete, and categorize my collection.
+
+Features: The user can create new decks by inputing a title, description, type, and color. These new decks will then populate on the home page.
+
+Technology: used react to build the interactive user interface and manage application state. Typescript was to maintain type consistency. Vite is used for the frontend development server and build tools. Nope runs the javascript. CORS allows react to communicate with Express. GitHub hosts the source code. Render hosts and deploys the website.
+
+Local Setup: Clone the repo, install the backend dependencies(cd server, npm install), start the server(npm start), install frontent(cd client, npm install), Create a .env.local file inside client with VITE_API_URL=http://localhost:3000, then in client terminal npm run dev.
+
+API Endpoints: 
+
+GET /api/health Checks whether the API is running. Returns { "status": "ok" }.
+
+GET	/api/items	Retrieves all decks in the collection.
+
+GET	/api/items/:id	Retrieves a specific deck using its ID.
+
+GET /api/health
+GET /api/items
+GET /api/items/:id
+POST /api/items
+PUT /api/items/:id
+DELETE /api/items/:id
+
+POST	/api/items	Creates a new deck using JSON data and generates a unique numeric ID.
+
+PUT	/api/items/:id	Updates an existing deck using its ID and JSON request body.
+
+DELETE	/api/items/:id	Deletes a deck from the collection using its ID.
+
+Deployment: 
+(http://localhost:3000) 
+https://citc2375-semester-project-7y6c.onrender.com
+
+
+Known Limitation: In-memory storage is used to manage deck collection. This means that any edits are lost on server refresh and only persist while server in running.
